@@ -1,0 +1,301 @@
+/* =====================================================
+   CYBER-TERMINAL CALCULATOR — style.css
+   Paleta: #050505 (fundo) · #00FF41 (neon) · #003B0F (escuro)
+   Layout: CSS Grid para o teclado
+   ===================================================== */
+
+/* ---------- RESET & VARIÁVEIS ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-base:       #050505;
+  --bg-calc:       #0a0a0a;
+  --bg-display:    #020e05;
+  --bg-btn:        #0d1a0f;
+  --bg-btn-hover:  #152b18;
+  --neon:          #00FF41;
+  --neon-dim:      #00cc33;
+  --neon-glow:     #00ff4166;
+  --neon-dark:     #003B0F;
+  --op-color:      #00e5ff;
+  --op-glow:       #00e5ff55;
+  --clear-color:   #ff4444;
+  --clear-glow:    #ff444455;
+  --equal-color:   #00FF41;
+  --text-muted:    #1a5c22;
+  --font-mono:     'Courier New', Courier, monospace;
+  --border:        1px solid var(--neon-dark);
+  --radius:        4px;
+  --transition:    0.12s ease;
+}
+
+/* ---------- BASE ---------- */
+body {
+  background-color: var(--bg-base);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Efeito de linhas de varredura (scanlines) sobre a tela toda */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ---------- CALCULADORA (container principal) ---------- */
+.calculator {
+  background: var(--bg-calc);
+  border: 1px solid var(--neon-dark);
+  border-radius: 6px;
+  padding: 24px 20px 20px;
+  width: 340px;
+  box-shadow:
+    0 0 20px var(--neon-glow),
+    0 0 60px rgba(0, 255, 65, 0.08),
+    inset 0 0 30px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+/* ---------- HEADER ---------- */
+.calc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+/* Ponto de status piscando */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--neon);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--neon);
+  animation: blink 1.4s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.calc-title {
+  font-size: 15px;
+  font-weight: bold;
+  color: var(--neon);
+  letter-spacing: 4px;
+  text-shadow: 0 0 8px var(--neon);
+  flex: 1;
+}
+
+.calc-title .sep {
+  color: var(--neon-dim);
+  letter-spacing: 0;
+}
+
+.version {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ---------- DISPLAY ---------- */
+.display-section {
+  background: var(--bg-display);
+  border: 1px solid var(--neon-dark);
+  border-radius: var(--radius);
+  padding: 10px 14px 12px;
+  margin-bottom: 18px;
+  position: relative;
+  box-shadow:
+    inset 0 0 20px rgba(0, 255, 65, 0.04),
+    0 0 8px rgba(0, 255, 65, 0.1);
+}
+
+.display-label {
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 6px;
+}
+
+/* O elemento <output> onde os números aparecem */
+.display {
+  display: block;
+  width: 100%;
+  text-align: right;
+  font-size: 38px;
+  font-weight: bold;
+  color: var(--neon);
+  letter-spacing: 2px;
+  word-break: break-all;
+  min-height: 46px;
+  line-height: 1.2;
+  /* Simula brilho de tela de fósforo */
+  text-shadow:
+    0 0 6px var(--neon),
+    0 0 14px var(--neon-glow),
+    0 0 30px rgba(0, 255, 65, 0.25);
+}
+
+/* Cursor piscante no display */
+.display-cursor {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  width: 8px;
+  height: 2px;
+  background: var(--neon);
+  box-shadow: 0 0 4px var(--neon);
+  animation: blink 0.8s step-end infinite;
+}
+
+/* ---------- TECLADO (CSS GRID) ---------- */
+/*
+  Layout: 4 colunas × 5 linhas
+  Coluna 1-3: números | Coluna 4: operadores
+  O botão "=" ocupa 2 linhas, o "0" ocupa 2 colunas
+*/
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  gap: 10px;
+}
+
+/* ---------- BOTÕES (base) ---------- */
+.btn {
+  background: var(--bg-btn);
+  color: var(--neon);
+  border: var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 14px 0;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    box-shadow var(--transition),
+    color var(--transition);
+  position: relative;
+  outline: none;
+  user-select: none;
+}
+
+/* Efeito hover padrão */
+.btn:hover {
+  background: var(--bg-btn-hover);
+  box-shadow: 0 0 10px var(--neon-glow);
+}
+
+/* Efeito de clique (active) */
+.btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 18px var(--neon-glow);
+}
+
+/* ---------- VARIAÇÕES DE BOTÃO ---------- */
+
+/* Operadores: +, -, *, / */
+.btn-op {
+  color: var(--op-color);
+  border-color: #003d4d;
+  text-shadow: 0 0 6px var(--op-color);
+}
+.btn-op:hover {
+  box-shadow: 0 0 10px var(--op-glow);
+}
+
+/* Botão Limpar (C) */
+.btn-clear {
+  color: var(--clear-color);
+  border-color: #3d0000;
+  text-shadow: 0 0 6px var(--clear-color);
+}
+.btn-clear:hover {
+  background: #1a0000;
+  box-shadow: 0 0 10px var(--clear-glow);
+}
+
+/* Botão Backspace (⌫) */
+.btn-backspace {
+  color: #ff8800;
+  border-color: #3d1f00;
+  text-shadow: 0 0 6px #ff880088;
+}
+.btn-backspace:hover {
+  background: #1a0d00;
+  box-shadow: 0 0 10px #ff880044;
+}
+
+/* Botão Igual (=) — ocupa 2 linhas */
+.btn-equal {
+  grid-row: span 2;
+  background: var(--neon-dark);
+  color: var(--neon);
+  border-color: var(--neon-dim);
+  font-size: 24px;
+  text-shadow: 0 0 8px var(--neon);
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+}
+.btn-equal:hover {
+  background: #004d18;
+  box-shadow: 0 0 18px var(--neon-glow);
+}
+.btn-equal:active {
+  background: #006622;
+}
+
+/* Botão 0 — ocupa 2 colunas */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 20px;
+}
+
+/* Feedback visual de flash ao calcular */
+.display.flash {
+  animation: flash-anim 0.18s ease;
+}
+
+@keyframes flash-anim {
+  0%   { opacity: 1; }
+  40%  { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* ---------- RESPONSIVIDADE BÁSICA ---------- */
+@media (max-width: 400px) {
+  .calculator {
+    width: 95vw;
+    padding: 16px 12px 14px;
+  }
+  .display {
+    font-size: 30px;
+  }
+  .btn {
+    font-size: 15px;
+    padding: 12px 0;
+  }
+}
