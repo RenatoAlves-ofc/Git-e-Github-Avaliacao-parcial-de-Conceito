@@ -30,7 +30,7 @@ Sem frameworks, sem dependências — HTML, CSS e JS puros.
 ## 📁 Estrutura de Arquivos
 
 ```
-cyber-calculator/
+Git-e-Github-Avaliacao-parcial-de-Conceito/
 ├── index.html   # Estrutura semântica da calculadora
 ├── style.css    # Estilo cyber-industrial com CSS Grid
 ├── script.js    # Lógica: eventos, cálculo e display
@@ -43,12 +43,12 @@ cyber-calculator/
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SEU-USUARIO/cyber-calculator.git
+   git clone https://github.com/RenatoAlves-ofc/Git-e-Github-Avaliacao-parcial-de-Conceito.git
    ```
 
 2. Acesse a pasta:
    ```bash
-   cd cyber-calculator
+   cd Git-e-Github-Avaliacao-parcial-de-Conceito
    ```
 
 3. Abra o arquivo `index.html` no navegador (duplo clique ou arraste).
@@ -93,4 +93,4 @@ docs: adiciona instrucoes no readme
 
 ## 👤 Autor
 
-Desenvolvido como atividade avaliativa da disciplina de **Git e GitHub**.
+Desenvolvido por **RenatoAlves-ofc** como atividade avaliativa da disciplina de **Git e GitHub**.
